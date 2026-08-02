@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arjun — Frontend Developer & Cybersecurity Enthusiast</title>
+    <meta name="description" content="Portfolio of Arjun (Bruto), a self-taught Frontend Developer from Kerala, India, passionate about modern web development and cybersecurity.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #060913;
+            --bg-surface: #0D1527;
+            --bg-card: rgba(15, 23, 42, 0.65);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(56, 189, 248, 0.3);
+            
+            --primary: #0EA5E9;
+            --primary-glow: rgba(14, 165, 233, 0.35);
+            --accent: #38BDF8;
+            --emerald: #10B981;
+            
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Glow Backgrounds */
+        .glow-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-1 {
+            top: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background:rgba(139,92,246,.18);
+        }
+
+        .glow-2 {
+            top: 40%;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background:rgba(168,85,247,.15);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.825rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-top: 12px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-top: 10px;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0284C7);
+            color: #FFF;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #FFF;
+        }
+
+        /* Header / Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 14px 0;
+            background: rgba(6, 9, 19, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #FFF;
+            text-decoration: none;
+            font-family: var(--font-mono);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            padding-bottom: 60px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 20px 0 15px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--accent) 0%, #818CF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter-wrapper {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #typewriter {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .hero-bio {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Code Terminal Widget */
+        .terminal-card {
+            background: #090D16;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .terminal-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #FF5F56; }
+        .dot-yellow { background: #FFBD2E; }
+        .dot-green { background: #27C93F; }
+
+        .terminal-title {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+
+        .terminal-body {
+            padding: 24px;
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            line-height: 1.8;
+            color: #E2E8F0;
+        }
+
+        .t-keyword { color: #F472B6; }
+        .t-var { color: #A78BFA; }
+        .t-string { color: #A7F3D0; }
+        .t-func { color: #FBBF24; }
+        .t-comment { color: var(--text-muted); }
+
+        /* Sections Structure */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* About Section Cards */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .about-card {
+            padding: 32px;
+        }
+
+        .about-card i {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Tech Stack Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-item {
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .skill-item i {
+            font-size: 2rem;
+        }
+
+        .skill-item span {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .skill-item:hover span {
+            color: var(--text-primary);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-img-wrapper {
+            height: 200px;
+            background: #0B132B;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .project-card{
+          transition:.35s;
+        }
+
+         .project-card:hover{
+           transform:translateY(-10px);
+           box-shadow:0 25px 50px rgba(139,92,246,.25);
+        }
+
+        .project-img-wrapper i {
+            font-size: 3.5rem;
+            color: rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-img-wrapper i {
+            transform: scale(1.1);
+            color: var(--primary);
+        }
+
+        .project-content {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--accent);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .project-links .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.875rem;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 40px;
+            position: relative;
+            margin-bottom: 40px;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            margin-left: auto;
+            padding-right: 0;
+            padding-left: 40px;
+            justify-content: flex-start;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            right: -8px;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 2px solid var(--primary);
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            right: auto;
+            left: -8px;
+        }
+
+        .timeline-box {
+            padding: 24px;
+            width: 100%;
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.775rem;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .timeline-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-box p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-card {
+            padding: 30px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover i {
+            transform: translateY(-4px);
+            color: var(--accent);
+        }
+
+        .contact-card h4 {
+            font-size: 1rem;
+        }
+
+        .contact-card span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-bio {
+                margin: 0 auto 35px;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item, .timeline-item:nth-child(even) {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+                left: 12px;
+                right: auto;
+            }
+        }
+
+        @media (max-width:768px){
+
+.container{
+    width:95%;
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
+
+.project-card{
+    width:100%;
+}
+
+.project-content{
+    padding:20px;
+}
+
+.project-content h3{
+    font-size:1.4rem;
+}
+
+.project-content p{
+    font-size:.95rem;
+}
+
+.project-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.project-links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.project-links .btn{
+    width:100%;
+}
+
+.project-img-wrapper{
+    height:180px;
+}
+
+.hero-grid{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+
+.hero-btns{
+    flex-direction:column;
+}
+
+.hero-btns .btn{
+    width:100%;
+}
+
+}
+    </style>
+</head>
+<body>
+
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+
+    <!-- Navigation -->
+    <header id="navbar">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">&lt;Arjun<span>/Bruto&gt;</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Timeline</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="badge">
+                    <i class="fa-solid fa-circle" style="font-size: 8px; color: var(--emerald);"></i> Available for Projects
+                </div>
+                <h1>Engineering <span>Clean</span> &amp; Secure Web Experiences</h1>
+                <div class="typewriter-wrapper">
+                    <span>&gt;</span> <span id="typewriter"></span>
+                </div>
+                <p class="hero-bio">
+                    Self-taught Frontend Developer based in Kerala, India. Passionate about building responsive websites, learning modern JavaScript, and exploring cybersecurity.
+                </p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-code"></i> View Work</a>
+                    <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-paper-plane"></i> Get In Touch</a>
+                </div>
+            </div>
+
+            <div class="terminal-card">
+                <div class="terminal-header">
+                    <div class="dot dot-red"></div>
+                    <div class="dot dot-yellow"></div>
+                    <div class="dot dot-green"></div>
+                    <span class="terminal-title">developer.json</span>
+                </div>
+                <div class="terminal-body">
+                    <span class="t-keyword">const</span> <span class="t-var">developer</span> = {<br>
+                    &nbsp;&nbsp;name: <span class="t-string">'Arjun (Bruto)'</span>,<br>
+                    &nbsp;&nbsp;location: <span class="t-string">'Kerala, India 🇮🇳'</span>,<br>
+                    &nbsp;&nbsp;primaryStack: [<span class="t-string">'HTML5'</span>, <span class="t-string">'CSS3'</span>, <span class="t-string">'JS'</span>],<br>
+                    &nbsp;&nbsp;interests: [<span class="t-string">'Web Dev'</span>, <span class="t-string">'App Security'</span>],<br>
+                    &nbsp;&nbsp;editor: <span class="t-string">'VS Code / Termux'</span>,<br>
+                    &nbsp;&nbsp;status: <span class="t-string">'Building &amp; Learning'</span><br>
+                    };<br><br>
+                    <span class="t-comment">// Executing system diagnostic...</span><br>
+                    <span class="t-func">console</span>.log(<span class="t-string">'Ready for deployment.'</span>);
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">Overview</div>
+                <h2>Core Principles</h2>
+                <p>Combining design aesthetics with high performance engineering.</p>
+            </div>
+            <div class="about-grid">
+                <div class="glass-card about-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>Frontend Architecture</h3>
+                    <p>Focusing on modern UI structures, accessibility standards, semantic tags, and maintainable CSS architectures.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h3>Continous learning</h3>
+                    <p>Learning web security fundamentals while building responsive and accessible frontend applications.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <i class="fa-solid fa-terminal"></i>
+                    <h3>Adaptive Workflow</h3>
+                    <p>Versatile development setup across standard desktop workstations and portable Linux/Termux setups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack Section -->
+    <section id="stack">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">Capabilities</div>
+                <h2>Technical Stack</h2>
+                <p>Technologies, languages, and environments I use frequently.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="glass-card skill-item">
+                    <i class="fa-brands fa-html5" style="color: #E34F26;"></i>
+                    <span>HTML5</span>
+                </div>
+                <div class="glass-card skill-item">
+                    <i class="fa-brands fa-css3-alt" style="color: #1572B6;"></i>
+                    <span>CSS3</span>
+                </div>
+                <div class="glass-card skill-item">
+                    <i class="fa-brands fa-js" style="color: #F7DF1E;"></i>
+                    <span>JavaScript</span>
+                </div>
+                <div class="glass-card skill-item">
+                    <i class="fa-brands fa-php" style="color: #777BB4;"></i>
+                    <span>PHP</span>
+                </div>
+                <div class="glass-card skill-item">
+                    <i class="fa-solid fa-database" style="color: #4479A1;"></i>
+                    <span>MySQL</span>
+                </div>
+                <div class="glass-card skill-item">
+                    <i class="fa-brands fa-git-alt" style="color: #F05032;"></i>
+                    <span>Git</span>
+                </div>
+                <div class="glass-card skill-item">
+                    <i class="fa-brands fa-linux" style="color: #FCC624;"></i>
+                    <span>Linux</span>
+                </div>
+                <div class="glass-card skill-item">
+                    <i class="fa-solid fa-terminal" style="color: #4D4D4D;"></i>
+                    <span>Termux</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+<div class="projects-grid">
+
+    <!-- Workspace Nova -->
+    <div class="glass-card project-card">
+        <div class="project-img-wrapper">
+            <i class="fa-solid fa-code"></i>
+        </div>
+
+        <div class="project-content">
+            <h3>Workspace Nova</h3>
+
+            <p>
+                A browser-based code editor inspired by modern IDEs.
+                Features a clean interface, multiple language support,
+                live editing and an expandable workspace. The project is
+                currently unfinished but demonstrates my frontend skills
+                and UI design approach.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+            </div>
+
+            <div class="project-links">
+    <a href="https://workspace-nova.netlify.app/" target="_blank" class="btn btn-primary">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        Live Demo
+    </a>
+</div>
+        </div>
+    </div>
+
+    <!-- Portfolio -->
+    <div class="glass-card project-card">
+        <div class="project-img-wrapper">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="project-content">
+            <h3>Personal Portfolio</h3>
+
+            <p>
+                My personal portfolio website featuring a modern glassmorphism
+                interface, responsive layouts, smooth animations and a clean,
+                professional design built entirely from scratch.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+            </div>
+
+            <div class="project-links">
+                <a href="#" class="btn btn-primary">
+                    <i class="fa-solid fa-globe"></i>
+                    Live Demo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- README.md -->
+    <div class="glass-card project-card">
+        <div class="project-img-wrapper">
+            <i class="fa-solid fa-book"></i>
+        </div>
+
+        <div class="project-content">
+            <h3>README.md</h3>
+
+            <p>
+                A custom GitHub profile README designed with clean layouts,
+                badges, icons and developer-focused sections to create a
+                professional first impression for visitors.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">Markdown</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">Design</span>
+            </div>
+
+            <div class="project-links">
+                <a href="https://github.com/brutozin" target="_blank" class="btn btn-secondary">
+                    <i class="fa-brands fa-github"></i>
+                    View README
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coffee Landing (Coming Soon) -->
+    <div class="glass-card project-card">
+        <div class="project-img-wrapper">
+            <i class="fa-solid fa-mug-hot"></i>
+        </div>
+
+        <div class="project-content">
+            <h3>Coffee House Landing</h3>
+
+            <p>
+                A premium landing page concept currently under development.
+                Focused on elegant UI, responsive layouts and smooth user
+                interactions. Coming soon.
+            </p>
+
+            <div class="project-tags">
+                <span class="tag">Coming Soon</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+            </div>
+
+            <div class="project-links">
+                <button class="btn btn-secondary" disabled>
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    In Progress
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">Journey</div>
+                <h2>Development Roadmap</h2>
+                <p>Key technical milestones and ongoing continuous progression.</p>
+            </div>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-box">
+                        <div class="timeline-date">MILESTONE 01</div>
+                        <h3>Frontend Foundations</h3>
+                        <p>Mastered modern semantic markup, clean CSS styling rules, Flexbox layouts, and UI/UX design patterns.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-box">
+                        <div class="timeline-date">MILESTONE 02</div>
+                        <h3>Dynamic Scripting</h3>
+                        <p>Implemented modern JavaScript ES6+, DOM manipulate methods, event listeners, and asynchronous fetching.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-box">
+                        <div class="timeline-date">MILESTONE 03</div>
+                        <h3>Backend Exploration</h3>
+                        <p>Expanding capabilities into server-side architectures, studying PHP runtime models and relational MySQL databases.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-box">
+                        <div class="timeline-date">MILESTONE 04</div>
+                        <h3>Cybersecurity Auditing</h3>
+                        <p>Studying web application vulnerability models, network protocol structures, and defensive client security practices.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">Connect</div>
+                <h2>Get In Touch</h2>
+                <p>Feel free to reach out for collaborations or project inquiries.</p>
+            </div>
+            <div class="contact-grid">
+                
+                <a href="mailto:brutozin@proton.me" class="glass-card contact-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h4>Email</h4>
+                    <span>brutozin@proton.me</span>
+                </a>
+
+                <a href="https://github.com/brutozin" target="_blank" class="glass-card contact-card">
+                    <i class="fa-brands fa-github"></i>
+                    <h4>GitHub</h4>
+                    <span>github.com/brutozin</span>
+                </a>
+
+                <a href="https://instagram.com/frr.arjunnnn" target="_blank" class="glass-card contact-card">
+                    <i class="fa-brands fa-instagram"></i>
+                    <h4>Instagram</h4>
+                    <span>@frr.arjunnnn</span>
+                </a>
+
+                <a href="https://discord.com/users/1298870747237978125" target="_blank" class="glass-card contact-card">
+                    <i class="fa-brands fa-discord"></i>
+                    <h4>Discord</h4>
+                    <span>Arjun / Bruto</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; Designed &amp; Engineered by Arjun (Bruto). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Typewriter Effect
+        const words = [
+"Frontend Developer",
+"Web Designer",
+"Cybersecurity Enthusiast",
+"Open Source Learner"
+];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typewriter').innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 50);
+            };
+            loopDeleting();
+        }
+
+        typingEffect();
+    </script>
+</body>
+</html>
